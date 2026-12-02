@@ -4,87 +4,203 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Jon Yale, crypto newsletter writer and editor</title>
+<title>Jon Yale, writer and editor</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
-  :root{--bg:#0f0e0d;--card:#191715;--line:#2a2724;--text:#f2f1f0;--mute:#a6a098;--gold:#ffc339}
+  /* Layout: a newsletter's contents page. Dates sit in a narrow mono column on the left, the writing on the right, ruled like a ledger. */
+  :root{
+    --bg:#fbfaf6; --fg:#1b1a16; --mute:#6a665b; --rule:#e2dfd4; --rule-strong:#b9b5a6;
+    --accent:#a36a00; --chart-fill:rgba(163,106,0,.10);
+    --display:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#11110e; --fg:#f1efe6; --mute:#a29e90; --rule:#2a2924; --rule-strong:#55524a;
+    --accent:#ffc339; --chart-fill:rgba(255,195,57,.12); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --bg:#11110e; --fg:#f1efe6; --mute:#a29e90; --rule:#2a2924; --rule-strong:#55524a;
+    --accent:#ffc339; --chart-fill:rgba(255,195,57,.12); color-scheme:dark}
+
   *{box-sizing:border-box}
-  html{background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-  body{max-width:42rem;margin:0 auto;padding:3.5rem 1.25rem 5rem}
-  h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15;margin:0 0 .75rem;letter-spacing:-.015em;text-wrap:balance}
-  h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:3.25rem 0 .4rem;font-weight:600}
-  p{margin:0 0 1rem}
-  .lede{color:var(--mute);font-size:1.05rem;max-width:36rem}
-  .name{color:var(--mute);font-size:.9rem;margin-bottom:1.5rem}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2rem 0 0}
-  .stats div{background:var(--card);padding:1rem .9rem}
-  .stats b{display:block;font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums}
-  .stats span{color:var(--mute);font-size:.82rem;line-height:1.35;display:block;margin-top:.25rem}
-  .role{color:var(--mute);margin-bottom:1.25rem}
-  .role strong{color:var(--text);font-weight:600}
-  ol{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid var(--line);padding:1.1rem 0}
-  li:last-child{border-bottom:1px solid var(--line)}
-  li a{color:var(--text);font-weight:600;font-size:1.08rem;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1.5px}
-  li a:hover{color:var(--gold)}
-  .date{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums;margin-left:.4rem;white-space:nowrap}
-  li p{margin:.35rem 0 0;color:var(--mute);font-size:.95rem}
-  .note{color:var(--mute);font-size:.9rem;margin-top:.9rem}
-  .contact a{color:var(--gold)}
-  @media (max-width:30rem){.stats{grid-template-columns:1fr}}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--body);
+       padding-block:1.25rem 5rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .wrap{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:3.5rem}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:500 .8125rem/1 var(--mono);letter-spacing:.04em}
+  .top .who{text-transform:uppercase;letter-spacing:.14em}
+  .toggle{font:inherit;color:var(--mute);background:none;border:1px solid var(--rule-strong);border-radius:999px;padding:.5rem .8rem;cursor:pointer}
+  .toggle:hover{color:var(--fg);border-color:var(--fg)}
+
+  .intro{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.5rem}
+  h1{font:700 clamp(2.1rem,7.2vw,3.6rem)/1.02 var(--display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:1.2rem;line-height:1.5;max-width:34rem;margin:0}
+
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--fg);border-bottom:1px solid var(--rule);margin:0}
+  .figures div{padding:.9rem 1rem .95rem 0;min-width:0}
+  .figures div+div{padding-left:1rem;border-left:1px solid var(--rule)}
+  .figures dt{font:500 .72rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .figures dd{margin:.3rem 0 0;font:700 1.7rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .figures dd small{display:block;font:400 .9rem/1.35 var(--body);letter-spacing:0;color:var(--mute);margin-top:.3rem}
+
+  section{display:flex;flex-direction:column;gap:1rem}
+  h2{font:700 1.6rem/1.1 var(--display);letter-spacing:-.02em;margin:0}
+  .role{margin:0;max-width:36rem}
+  .role b{font-weight:600}
+  .kicker{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+
+  .list{list-style:none;margin:.25rem 0 0;padding:0;border-top:1px solid var(--fg)}
+  .list>li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:1.25rem;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
+  .list time{font:400 .8125rem/1.9 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+  .list h3{margin:0;font:600 1.2rem/1.3 var(--body)}
+  .list h3 a{text-decoration:underline;text-decoration-color:var(--rule-strong);text-decoration-thickness:1px;text-underline-offset:.22em}
+  .list h3 a:hover{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .list h3 a::after{content:" \2197";font-family:var(--mono);font-size:.8em;color:var(--accent)}
+  .list p{margin:.35rem 0 0;color:var(--mute);max-width:33rem}
+  .list p strong{color:var(--fg);font-weight:600}
+
+  figure{margin:1rem 0 0}
+  .chart{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+  .ct{font:400 11px var(--mono);fill:var(--mute)}
+  .ct-strong{fill:var(--fg);font-weight:500}
+  figcaption{font:400 .72rem/1.5 var(--mono);color:var(--mute);margin-top:.35rem}
+
+  .note{font-size:.95rem;color:var(--mute);margin:0;max-width:36rem}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;border-top:1px solid var(--fg);padding-top:1.5rem}
+  .pair p{margin:.6rem 0 0}
+
+  @media (max-width:34rem){
+    .wrap{gap:2.75rem}
+    .figures{grid-template-columns:1fr}
+    .figures div{padding:.8rem 0}
+    .figures div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+    .list>li{grid-template-columns:1fr}
+    .list time{line-height:1.4;margin-bottom:.3rem}
+    .pair{grid-template-columns:1fr;gap:1.75rem}
+    .ct{font-size:14px}
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<p class="name">Jon Yale</p>
-<h1>Crypto newsletter writer and editor. 370+ issues across two publications since 2022.</h1>
-<p class="lede">I take what traders and researchers say on video, on streams and in notes, and turn it into something a reader gets on the first pass.</p>
+  <header class="top">
+    <span class="who">Jon Yale</span>
+    <button class="toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">Dark mode</button>
+  </header>
 
-<div class="stats">
-  <div><b>4,176</b><span>active Cookbook subscribers, 45 to 55% open rate</span></div>
-  <div><b>310</b><span>daily Mint or Skip issues, about 12,000 subscribers</span></div>
-  <div><b>60+</b><span>weekly Cookbook issues since 2025</span></div>
+  <div class="intro">
+    <h1>Writer and editor. <em>370+</em> crypto newsletter issues since 2022.</h1>
+    <p class="lede">I take what traders and researchers say on video, on streams and in notes, and turn it into something a reader gets on the first pass.</p>
+  </div>
+
+  <dl class="figures">
+    <div><dt>Cookbook subscribers</dt><dd>4,176<small>45 to 55% open rate</small></dd></div>
+    <div><dt>Mint or Skip issues</dt><dd>310<small>daily, about 12,000 subscribers</small></dd></div>
+    <div><dt>Cookbook issues</dt><dd>60+<small>weekly since 2025</small></dd></div>
+  </dl>
+
+  <section>
+    <p class="kicker">Weekly · 2025 to present</p>
+    <h2>Cookbook</h2>
+    <p class="role"><b>Writer and editor.</b> A crypto trading newsletter. Five traders record their outlooks each week, and I turn the recordings into one issue.</p>
+    <ol class="list">
+      <li>
+        <time datetime="2026-05-18">May 18, 2026</time>
+        <div>
+          <h3><a href="https://cookbook.beehiiv.com/p/defense-so-i-can-play-offense">Defense so I can play offense</a></h3>
+          <p>Bitcoin was near $77K. The lead call was to turn defensive and expect a drop into the $60Ks. <strong>It closed at $60.9K on June 6.</strong></p>
+          <figure>
+            <svg class="chart" viewBox="0 0 640 170" role="img" aria-label="Bitcoin daily close, May 4 to June 12, 2026. The issue went out May 18 at about $77K; Bitcoin closed at $60.9K on Jun 6.">
+      <path d="M8.0,140 L8.0,42.9 L24.0,38.6 L40.0,36.4 L56.0,42.3 L72.0,41.5 L88.0,39.6 L104.0,33.4 L120.0,35.3 L136.0,40.3 L152.0,45.2 L168.0,37.9 L184.0,46.1 L200.0,50.0 L216.0,52.8 L232.0,54.7 L248.0,55.5 L264.0,52.6 L280.0,52.3 L296.0,60.9 L312.0,55.9 L328.0,54.6 L344.0,53.5 L360.0,59.3 L376.0,65.4 L392.0,68.7 L408.0,69.3 L424.0,67.7 L440.0,68.4 L456.0,77.6 L472.0,96.6 L488.0,107.3 L504.0,108.2 L520.0,119.5 L536.0,120.3 L552.0,110.3 L568.0,111.2 L584.0,116.9 L600.0,117.8 L616.0,109.2 L632.0,109.3 L632.0,140 Z" fill="var(--chart-fill)" stroke="none"/>
+      <line x1="232.0" y1="18" x2="232.0" y2="140" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+      <polyline points="8.0,42.9 24.0,38.6 40.0,36.4 56.0,42.3 72.0,41.5 88.0,39.6 104.0,33.4 120.0,35.3 136.0,40.3 152.0,45.2 168.0,37.9 184.0,46.1 200.0,50.0 216.0,52.8 232.0,54.7 248.0,55.5 264.0,52.6 280.0,52.3 296.0,60.9 312.0,55.9 328.0,54.6 344.0,53.5 360.0,59.3 376.0,65.4 392.0,68.7 408.0,69.3 424.0,67.7 440.0,68.4 456.0,77.6 472.0,96.6 488.0,107.3 504.0,108.2 520.0,119.5 536.0,120.3 552.0,110.3 568.0,111.2 584.0,116.9 600.0,117.8 616.0,109.2 632.0,109.3" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="232.0" cy="54.7" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+      <circle cx="536.0" cy="120.3" r="4.5" fill="var(--fg)" stroke="var(--bg)" stroke-width="2"/>
+      <text x="240.0" y="14" class="ct ct-strong">Issue sent May 18 · $76.9K</text>
+      <text x="536.0" y="140.3" text-anchor="middle" class="ct ct-strong">Jun 6 · $60.9K</text>
+      <text x="8" y="162" class="ct">May 4</text>
+      <text x="632" y="162" text-anchor="end" class="ct">Jun 12</text>
+    </svg>
+            <figcaption>Bitcoin daily close, Coinbase BTC-USD</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-06-29">Jun 29, 2026</time>
+        <div>
+          <h3><a href="https://cookbook.beehiiv.com/p/how-i-daytrade-bitcoin">How I daytrade Bitcoin</a></h3>
+          <p>A trader's video lesson on order flow, cut down to four steps in the order you'd use them.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-04-02">Apr 2, 2026</time>
+        <div>
+          <h3><a href="https://cookbook.beehiiv.com/p/i-built-a-545-asset-scanner-with-claude">I built a 545-asset scanner with Claude</a></h3>
+          <p>Special edition on AI and trading. One trader's account of building a market scanner, with the statistics explained for readers who don't use them.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="kicker">Daily · 2022 to 2024</p>
+    <h2>Mint or Skip</h2>
+    <p class="role"><b>Writer and editor.</b> An NFT research newsletter. We went through hundreds of new projects a week and told readers which few were worth their money.</p>
+    <ol class="list">
+      <li>
+        <time datetime="2023-08-22">Aug 22, 2023</time>
+        <div>
+          <h3><a href="https://web.archive.org/web/20261202175006/https://mintorskip.beehiiv.com/p/state-nfts-ranking-every-category">The State of NFTs (ranking every category)</a></h3>
+          <p>A grade for every corner of the market. Profile-picture collections got an F.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2023-06-20">Jun 20, 2023</time>
+        <div>
+          <h3><a href="https://web.archive.org/web/20230624135021/https://mintorskip.beehiiv.com/p/buy-great-art-nfts-early">How to buy great art NFTs early</a></h3>
+          <p>Starts with a $6.2 million sale, then sets out how four well-known collectors find work before it's expensive.</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2023-07-19">Jul 19, 2023</time>
+        <div>
+          <h3><a href="https://web.archive.org/web/20250620165152/https://mintorskip.beehiiv.com/p/making-money-nft-curator">Making money as an NFT curator</a></h3>
+          <p>Three trends that were about to change who gets paid in NFTs, including AI making it cheap for anyone to launch.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="note">Mint or Skip ran under a house byline, Yung Cicero. I edited every issue and rewrote sections; two others wrote parts. These three links go to archived copies.</p>
+  </section>
+
+  <div class="pair">
+    <div>
+      <p class="kicker">How I work</p>
+      <p>I use AI in my workflow for pulling transcripts, research and checking figures. The editing and the final call on every line are mine.</p>
+    </div>
+    <div>
+      <p class="kicker">Background</p>
+      <p>Economics at Cornell, then business analyst at Morgan Stanley Smith Barney. I trade crypto myself.</p>
+    </div>
+  </div>
+
 </div>
-
-<h2>Cookbook</h2>
-<p class="role"><strong>Writer and editor, 2025 to present.</strong> A weekly crypto trading newsletter. Five traders record their outlooks, and I turn the recordings into one edited issue.</p>
-<ol>
-  <li>
-    <a href="https://web.archive.org/web/20260518223815/https://cookbook.beehiiv.com/p/defense-so-i-can-play-offense">Defense so I can play offense</a><span class="date">May 18, 2026</span>
-    <p>Bitcoin was near $77K. The lead call was to turn defensive and expect a drop into the $60Ks. Two weeks later it traded at $59K.</p>
-  </li>
-  <li>
-    <a href="https://web.archive.org/web/20261202211303/https://cookbook.beehiiv.com/p/how-i-daytrade-bitcoin">How I daytrade Bitcoin</a><span class="date">Jun 29, 2026</span>
-    <p>A trader's video lesson on order flow, cut down to four steps in the order you'd use them.</p>
-  </li>
-  <li>
-    <a href="https://web.archive.org/web/20260402150600/https://cookbook.beehiiv.com/p/i-built-a-545-asset-scanner-with-claude">I built a 545-asset scanner with Claude</a><span class="date">Apr 2, 2026</span>
-    <p>Special edition on AI and trading. One trader's account of building a market scanner, with the statistics explained for readers who don't use them.</p>
-  </li>
-</ol>
-
-<h2>Mint or Skip</h2>
-<p class="role"><strong>Writer and editor, 2022 to 2024.</strong> A daily NFT research newsletter. We went through hundreds of new projects a week and told readers which few were worth their money.</p>
-<ol>
-  <li>
-    <a href="https://web.archive.org/web/20261202175006/https://mintorskip.beehiiv.com/p/state-nfts-ranking-every-category">The State of NFTs (ranking every category)</a><span class="date">Aug 22, 2023</span>
-    <p>A grade for every corner of the market. Profile-picture collections got an F.</p>
-  </li>
-  <li>
-    <a href="https://web.archive.org/web/20230624135021/https://mintorskip.beehiiv.com/p/buy-great-art-nfts-early">How to buy great art NFTs early</a><span class="date">Jun 20, 2023</span>
-    <p>Starts with a $6.2 million sale, then sets out how four well-known collectors find work before it's expensive.</p>
-  </li>
-  <li>
-    <a href="https://web.archive.org/web/20250620165152/https://mintorskip.beehiiv.com/p/making-money-nft-curator">Making money as an NFT curator</a><span class="date">Jul 19, 2023</span>
-    <p>Three trends that were about to change who gets paid in NFTs, including AI making it cheap for anyone to launch.</p>
-  </li>
-</ol>
-<p class="note">Mint or Skip ran under a house byline, Yung Cicero. I edited every issue and rewrote sections; two others wrote parts. The newsletter has closed, so these links go to archived copies.</p>
-
-<h2>How I work</h2>
-<p>I use AI in my workflow for pulling transcripts, research and checking figures. The editing and the final call on every line are mine.</p>
-
-<h2>Background</h2>
-<p>Economics at Cornell, then business analyst at Morgan Stanley Smith Barney. I trade crypto myself.</p>
-
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme-toggle");
+  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}
+  function label(){btn.textContent=isDark()?"Light mode":"Dark mode"}
+  btn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label()});
+  label();
+})();
+</script>
 </body>
 </html>
