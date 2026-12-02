@@ -77,6 +77,9 @@
   .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;border-top:1px solid var(--fg);padding-top:1.5rem}
   .pair p{margin:.6rem 0 0}
 
+  .contact{border-top:1px solid var(--rule);padding-top:1.5rem}
+  .contact p+p{margin:.6rem 0 0}
+  .contact a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.22em}
   @media (max-width:34rem){
     .wrap{gap:2.75rem}
     .figures{grid-template-columns:1fr}
@@ -191,6 +194,11 @@
       <p>Economics at Cornell, then business analyst at Morgan Stanley Smith Barney. I trade crypto myself.</p>
     </div>
   </div>
+
+  <footer class="contact">
+    <p class="kicker">Contact</p>
+    <p><a href="mailto:jonathanyale@gmail.com">jonathanyale@gmail.com</a><span aria-hidden="true"> · </span><a href="https://x.com/JonYale">@JonYale on X</a></p>
+  </footer>
 
 </div>
 <script>
