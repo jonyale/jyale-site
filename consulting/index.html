@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Jon Yale</title>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  /* Layout: a one-page printed brief. Section names sit in a left rail on desktop, content in one continuous right column. */
+  :root{
+    --bg:#fbfaf6; --fg:#1b1a16; --fg-soft:#33312a; --mute:#646055;
+    --rule:#e2dfd4; --accent:#1d4e89; --accent-hover:#163c6b;
+    --display:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#11110e; --fg:#f1efe6; --fg-soft:#d5d1c5; --mute:#a29e90;
+    --rule:#2a2924; --accent:#7cb3f0; --accent-hover:#9ec7f5; color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --bg:#11110e; --fg:#f1efe6; --fg-soft:#d5d1c5; --mute:#a29e90;
+    --rule:#2a2924; --accent:#7cb3f0; --accent-hover:#9ec7f5; color-scheme:dark}
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--body);
+       padding-top:max(20px,env(safe-area-inset-top,0px));
+       padding-bottom:max(3rem,calc(2rem + env(safe-area-inset-bottom,0px)));
+       padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .wrap{max-width:48rem;margin:0 auto}
+  main{display:flex;flex-direction:column;gap:2.75rem}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  p{margin:0;color:var(--fg-soft);max-width:35rem}
+
+  /* Top bar */
+  .top{display:flex;align-items:center}
+  .who{font:500 .8125rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);margin:0}
+
+  /* Hero */
+  .hero{margin-top:2rem}
+  h1{font:700 clamp(2.125rem,6.2vw,3.25rem)/1.05 var(--display);letter-spacing:-.028em;margin:0;max-width:44rem;text-wrap:balance;color:var(--fg)}
+  .lede{font-size:clamp(1.125rem,2.2vw,1.25rem);line-height:1.52;max-width:36rem;margin-top:1rem;text-wrap:pretty}
+
+  /* Primary CTA and email */
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem}
+  .hero-action{margin-top:1.5rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.25rem;
+       border-radius:4px;background:var(--accent);color:var(--bg);
+       font:600 1rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;
+       transition:background-color .15s ease}
+  .btn:hover,.btn:active{background:var(--accent-hover)}
+  .cta-addr{font:400 1rem/1.4 var(--body);color:var(--fg-soft)}
+
+  /* Bands */
+  .band{border-top:1px solid var(--fg);padding-top:1.5rem;display:flex;flex-direction:column;gap:1.25rem}
+  h2{font:700 1.375rem/1.18 var(--display);letter-spacing:-.02em;margin:0;color:var(--fg)}
+  h3{font:600 1.125rem/1.28 var(--display);letter-spacing:-.015em;margin:0;color:var(--fg)}
+  .band-body{min-width:0}
+
+  .ledger,.steps{list-style:none;margin:0;padding:0}
+  .ledger>li+li,.steps>li+li{border-top:1px solid var(--rule);margin-top:1.25rem;padding-top:1.25rem}
+  .ledger p,.steps p{margin-top:.4rem}
+
+  .steps>li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);column-gap:.5rem;align-items:baseline}
+  .step-num{grid-column:1;grid-row:1;font:500 .9375rem/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+  .steps h3{grid-column:2;grid-row:1}
+  .steps p{grid-column:2;grid-row:2}
+
+  .contact{margin-top:2.75rem}
+  .contact .cta-row{margin-top:1.25rem}
+
+  /* Quiet footer theme toggle */
+  .foot-util{margin-top:1.25rem;padding-top:.5rem;border-top:1px solid var(--rule)}
+  .foot-util:has(#theme-toggle[hidden]){display:none}
+  .toggle{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;
+          font:400 .9375rem/1.4 var(--body);color:var(--mute);cursor:pointer;text-decoration:none}
+  .toggle[hidden]{display:none}
+  .toggle:hover,.toggle:active{color:var(--fg);text-decoration:underline;text-decoration-color:var(--mute);
+                               text-underline-offset:.24em;text-decoration-thickness:1px}
+
+  @media (min-width:46rem){
+    main{gap:3.75rem}
+    .contact{margin-top:3.75rem}
+    .hero{margin-top:3.25rem}
+    .band{display:grid;grid-template-columns:12.5rem minmax(0,1fr);column-gap:2.5rem;align-items:start;padding-top:1.75rem}
+    h2{font-size:1.2rem}
+    h3{font-size:1.1875rem}
+    .ledger>li+li,.steps>li+li{margin-top:1.4rem;padding-top:1.4rem}
+    .steps>li{grid-template-columns:2.25rem minmax(0,1fr);column-gap:.75rem}
+    .foot-util{grid-column:1 / -1;margin-top:1.75rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="who">Jon Yale</p>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>I help owner-run businesses make more money.</h1>
+      <p class="lede">It starts with a conversation about how your shop or office runs. From there I find the few places where leads, billing or time slip away, and I help fix the ones worth fixing.</p>
+      <div class="cta-row hero-action">
+        <a class="btn" href="mailto:jon@jyale.com">Email Jon</a>
+        <span class="cta-addr">jon@jyale.com</span>
+      </div>
+    </div>
+
+    <section class="band" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <div class="band-body">
+        <p>I've spent the last few years editing a weekly newsletter and building practical AI tools and workflows every day. I work on my own, so the person you talk to is the person who does the work.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="h-help">
+      <h2 id="h-help">Where I help</h2>
+      <div class="band-body">
+        <ul class="ledger" role="list">
+          <li>
+            <h3>Winning more work and keeping what you've earned</h3>
+            <p>I set up simple ways to follow up on open quotes and bids, catch errors before invoices go out, and chase what you're owed.</p>
+          </li>
+          <li>
+            <h3>Hiring good people</h3>
+            <p>I help you run hiring like sales, attracting applicants, replying fast and following up, paired with short videos showing what it's like to work there.</p>
+          </li>
+          <li>
+            <h3>Short videos and focused web pages</h3>
+            <p>I make short videos that show your work and answer common questions up front, plus clean standalone phone pages like a careers page alongside your existing site.</p>
+          </li>
+          <li>
+            <h3>Office work you repeat every week</h3>
+            <p>I set up simple AI tools for sorting the inbox, writing up call notes and handling repeat paperwork around how your staff already works.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="h-start">
+      <h2 id="h-start">How it starts</h2>
+      <div class="band-body">
+        <ol class="steps" role="list">
+          <li>
+            <span class="step-num" aria-hidden="true">1.</span>
+            <h3>A short conversation</h3>
+            <p>We talk about how work moves through your business and where it gets stuck. If I can't help, I'll say so.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2.</span>
+            <h3>A close look and a plain-English plan</h3>
+            <p>If something looks worth fixing, I take a closer look at how you handle it today and write you a short plan. There's no software to buy up front.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3.</span>
+            <h3>You decide what happens next</h3>
+            <p>I can set it up and train your staff, or you can take the notes and run with them yourself. The notes are yours either way.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <div class="band-body">
+      <p>If you'd like to talk about how your shop or office runs, email me and we'll find a time.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:jon@jyale.com">Email Jon</a>
+        <span class="cta-addr">jon@jyale.com</span>
+      </div>
+    </div>
+    <div class="foot-util">
+      <button class="toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("theme-toggle");
+  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}
+  function label(){btn.textContent=isDark()?"Light mode":"Dark mode"}
+  btn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label()});
+  try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",label)}catch(e){}
+  label();
+  btn.hidden=false;
+})();
+</script>
+</body>
+</html>
