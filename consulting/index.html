@@ -5,102 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Jon Yale</title>
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-  /* Layout: a one-page editorial brief. Section labels sit in a left rail on desktop, content in one continuous right column. */
-  :root{
-    --bg:#fbfaf6; --fg:#1b1a16; --fg-soft:#33312a; --mute:#646055;
-    --rule:#e2dfd4; --accent:#1d4e89; --accent-hover:#163c6b;
-    --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-    color-scheme:light;
+  :root {
+    --bg: #fbfaf6;
+    --surface: #f2efe7;
+    --fg: #1b1a16;
+    --fg-soft: #33312a;
+    --mute: #646055;
+    --rule: #e2dfd4;
+    --accent: #1d4e89;
+    --accent-hover: #163c6b;
+    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: light;
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#11110e; --fg:#f1efe6; --fg-soft:#d5d1c5; --mute:#a29e90;
-    --rule:#2a2924; --accent:#7cb3f0; --accent-hover:#9ec7f5; color-scheme:dark}}
-  :root[data-theme="dark"]{
-    --bg:#11110e; --fg:#f1efe6; --fg-soft:#d5d1c5; --mute:#a29e90;
-    --rule:#2a2924; --accent:#7cb3f0; --accent-hover:#9ec7f5; color-scheme:dark}
 
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--fg-soft);font:400 1.03125rem/1.62 var(--sans);
-       padding-top:max(20px,env(safe-area-inset-top,0px));
-       padding-bottom:max(3rem,calc(2rem + env(safe-area-inset-bottom,0px)));
-       padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-  .wrap{max-width:48rem;margin:0 auto}
-  main{display:flex;flex-direction:column;gap:2.75rem}
-  a{color:inherit}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-  p{margin:0;color:var(--fg-soft);max-width:35rem}
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
 
-  /* Hero */
-  .hero{margin-top:1.25rem}
-  h1{font:700 clamp(2.125rem,5.8vw,3.25rem)/1.06 var(--sans);letter-spacing:-.03em;margin:0;max-width:42rem;text-wrap:balance;color:var(--fg)}
-  .nw{white-space:nowrap}
-
-  /* Fixed-height vertical text loop (CSS Grid stacking locks height to the tallest line with zero layout jump) */
-  .rotator{display:grid;align-items:start;max-width:37rem;margin-top:1.15rem}
-  .rot-item{grid-area:1 / 1;margin:0;max-width:none;
-            font:400 clamp(1.15rem,2.2vw,1.35rem)/1.45 var(--sans);color:var(--fg-soft);text-wrap:pretty;
-            opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;user-select:none;
-            transition:none}
-  .rot-item.is-active{opacity:1;transform:translateY(0);pointer-events:auto;visibility:visible;user-select:auto;
-                      transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
-  .rot-item.is-exiting{opacity:0;transform:translateY(-10px);pointer-events:none;visibility:hidden;user-select:none;
-                       transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
-
-  /* Primary CTA and email */
-  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem}
-  .hero-action{margin-top:1.5rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.25rem;
-       border-radius:4px;background:var(--accent);color:var(--bg);
-       font:600 1rem/1 var(--sans);letter-spacing:-.01em;text-decoration:none;
-       transition:background-color .15s ease}
-  .btn:hover,.btn:active{background:var(--accent-hover)}
-  .cta-addr{font:400 1rem/1.4 var(--sans);color:var(--fg-soft)}
-
-  /* Bands */
-  .band{border-top:1px solid var(--fg);padding-top:1.5rem;display:flex;flex-direction:column;gap:1.15rem}
-  h2{font:500 .78rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--mute)}
-  h3{font:600 1.125rem/1.3 var(--sans);letter-spacing:-.015em;margin:0;color:var(--fg);text-wrap:pretty}
-  .band-body{min-width:0}
-  .band-body>p+p{margin-top:.85rem}
-  .band-intro{margin-bottom:1.5rem}
-
-  .ledger{list-style:none;margin:0;padding:0}
-  .ledger>li+li{border-top:1px solid var(--rule);margin-top:1.25rem;padding-top:1.25rem}
-  .ledger p{margin-top:.4rem}
-
-  .contact{margin-top:2.75rem}
-  .contact .cta-row{margin-top:1.25rem}
-
-  /* Quiet footer theme toggle */
-  .foot-util{margin-top:1.25rem;padding-top:.5rem;border-top:1px solid var(--rule)}
-  .foot-util:has(#theme-toggle[hidden]){display:none}
-  .toggle{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;
-          font:400 .9375rem/1.4 var(--sans);color:var(--mute);cursor:pointer;text-decoration:none}
-  .toggle[hidden]{display:none}
-  .toggle:hover,.toggle:active{color:var(--fg);text-decoration:underline;text-decoration-color:var(--mute);
-                               text-underline-offset:.24em;text-decoration-thickness:1px}
-
-  @media (min-width:46rem){
-    main{gap:3.75rem}
-    .contact{margin-top:3.75rem}
-    .hero{margin-top:2.75rem}
-    .band{display:grid;grid-template-columns:12.5rem minmax(0,1fr);column-gap:2.5rem;align-items:start;padding-top:1.75rem}
-    h2{padding-top:.25rem}
-    h3{font-size:1.1875rem}
-    .band-intro{margin-bottom:1.65rem}
-    .ledger>li+li{margin-top:1.4rem;padding-top:1.4rem}
-    .foot-util{grid-column:1 / -1;margin-top:1.75rem}
+  body {
+    --gutter: 20px;
+    margin: 0;
+    padding-top: max(20px, env(safe-area-inset-top, 0px));
+    padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+    padding-bottom: max(3rem, calc(2rem + env(safe-area-inset-bottom, 0px)));
+    padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+    background: var(--bg);
+    color: var(--fg-soft);
+    font: 400 1.03125rem/1.62 var(--sans);
   }
-  @media (prefers-reduced-motion:reduce){
-    .btn,.rot-item,.rot-item.is-active,.rot-item.is-exiting{transition:none}
-    .rot-item,.rot-item.is-active,.rot-item.is-exiting{transform:none}
+
+  .wrap {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  main {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  p {
+    max-width: 35rem;
+    margin: 0;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "portrait name" "copy copy";
+    align-items: center;
+    gap: 1.25rem 1rem;
+    margin-top: .75rem;
+  }
+
+  .hero-portrait {
+    grid-area: portrait;
+    display: block;
+    width: 68px;
+    height: 68px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .hero-name {
+    grid-area: name;
+    color: var(--fg);
+    font: 500 .875rem/1.4 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .hero-copy { grid-area: copy; }
+
+  h1 {
+    margin: 0;
+    color: var(--fg);
+    font: 700 clamp(2.125rem, 5.8vw, 3.25rem)/1.06 var(--sans);
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+
+  .nw { white-space: nowrap; }
+
+  .hero-subhead {
+    margin-top: 1rem;
+    font: 400 clamp(1.15rem, 2.2vw, 1.35rem)/1.45 var(--sans);
+    text-wrap: pretty;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .625rem 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--bg);
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+  }
+
+  .btn:hover, .btn:active { background: var(--accent-hover); }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .cta-addr { font: 400 1rem/1.4 var(--sans); }
+
+  .band {
+    display: grid;
+    gap: 1.15rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--fg);
+  }
+
+  .band-panel {
+    padding: 1.5rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--mute);
+    font: 500 .78rem/1.4 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--fg);
+    font: 600 1.125rem/1.3 var(--sans);
+    letter-spacing: -.015em;
+    text-wrap: pretty;
+  }
+
+  .band-body { min-width: 0; }
+  .band-body > p + p { margin-top: .85rem; }
+  .band-intro { margin-bottom: 1.5rem; }
+
+  .ledger {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ledger > li + li {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger p { margin-top: .4rem; }
+  .contact { margin-top: 2.75rem; }
+
+  @media (min-width: 46rem) {
+    body { --gutter: 36px; }
+    main { gap: 3.75rem; }
+    .contact { margin-top: 3.75rem; }
+
+    .hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name portrait" "copy portrait";
+      align-items: start;
+      gap: .75rem 2.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .hero-portrait {
+      width: 180px;
+      height: 180px;
+      border-radius: 8px;
+    }
+
+    .band {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      align-items: start;
+      column-gap: 2.5rem;
+      padding-top: 1.75rem;
+    }
+
+    .band-panel {
+      --panel-padding: 2rem;
+      /* Extend the panel past the grid so both inner columns stay aligned. */
+      margin-inline: calc(-1 * (var(--panel-padding) + 1px));
+      padding: var(--panel-padding);
+    }
+
+    h2 { padding-top: .25rem; }
+    h3 { font-size: 1.1875rem; }
+    .band-intro { margin-bottom: 1.65rem; }
+
+    .ledger > li + li {
+      margin-top: 1.4rem;
+      padding-top: 1.4rem;
+    }
   }
 </style>
 </head>
@@ -108,25 +227,45 @@
 <div class="wrap">
 
   <main>
-    <div class="hero">
-      <h1>I help <span class="nw">owner-run</span> businesses make more money.</h1>
-      <div class="rotator" id="hero-rotator">
-        <p class="rot-item is-active">Follow up on open quotes, missed calls and unpaid bills before they go cold.</p>
-        <p class="rot-item" aria-hidden="true">Hire good people faster by running recruiting like sales.</p>
-        <p class="rot-item" aria-hidden="true">Answer common questions up front with short videos and clear web pages.</p>
-        <p class="rot-item" aria-hidden="true">Take repeat office paperwork off your team's plate every week.</p>
+    <header class="hero">
+      <img class="hero-portrait" src="jon.jpg" alt="Jon Yale" width="640" height="640" loading="eager">
+      <p class="hero-name">Jon Yale</p>
+      <div class="hero-copy">
+        <h1>I help <span class="nw">owner-run</span> businesses make more money.</h1>
+        <p class="hero-subhead">Practical setups for quote follow-ups, hiring, short videos and repeat office work, built around the tools you already pay for.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:jon@jyale.com">Email Jon</a>
+          <span class="cta-addr">jon@jyale.com</span>
+        </div>
       </div>
-      <div class="cta-row hero-action">
-        <a class="btn" href="mailto:jon@jyale.com">Email Jon</a>
-        <span class="cta-addr">jon@jyale.com</span>
-      </div>
-    </div>
+    </header>
 
     <section class="band" aria-labelledby="h-about">
       <h2 id="h-about">About</h2>
       <div class="band-body">
-        <p>I work with business owners to find where leads, billing, time or good hires are slipping through the cracks, then help fix what's worth fixing.</p>
+        <p>I work with business owners to find where leads, billing, time or good hires are slipping through the cracks, then help fix what's worth fixing. Before this, I ran a small online business of my own and worked in the welding supply trade.</p>
         <p>We start with the tools you already pay for, using AI only when it actually fits the job. A person always checks any message before it goes out.</p>
+      </div>
+    </section>
+
+    <section class="band band-panel" aria-labelledby="h-works">
+      <h2 id="h-works">Ways we can work together</h2>
+      <div class="band-body">
+        <p class="band-intro">We sit down first so I can learn how your place runs, and sometimes I'll tell you the tools you have are already enough.</p>
+        <ul class="ledger" role="list">
+          <li>
+            <h3>Advice and a plan</h3>
+            <p>You get a plain-English plan using the tools you already pay for, and your team carries it out with me on call.</p>
+          </li>
+          <li>
+            <h3>Training or one simple setup</h3>
+            <p>I run a hands-on session for your staff, or set up one routine task with a person checking the results.</p>
+          </li>
+          <li>
+            <h3>Custom build or ongoing help</h3>
+            <p>When nothing you can buy fits, I build it around how your team works and can stay on to look after it.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -153,27 +292,6 @@
         </ul>
       </div>
     </section>
-
-    <section class="band" aria-labelledby="h-works">
-      <h2 id="h-works">Ways we can work together</h2>
-      <div class="band-body">
-        <p class="band-intro">We sit down first so I can learn how your place runs, and sometimes I'll tell you the tools you have are already enough.</p>
-        <ul class="ledger" role="list">
-          <li>
-            <h3>Advice and a plan</h3>
-            <p>You get a plain-English plan using the tools you already pay for, and your team carries it out with me on call.</p>
-          </li>
-          <li>
-            <h3>Training or one connected workflow</h3>
-            <p>I run a hands-on session for your staff, or connect one workflow with a person checking the results.</p>
-          </li>
-          <li>
-            <h3>Custom build or ongoing help</h3>
-            <p>When nothing you can buy fits, I build it around how your team works and can stay on to look after it.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
   </main>
 
   <footer class="band contact" aria-labelledby="h-contact">
@@ -185,60 +303,8 @@
         <span class="cta-addr">jon@jyale.com</span>
       </div>
     </div>
-    <div class="foot-util">
-      <button class="toggle" id="theme-toggle" type="button" hidden>Dark mode</button>
-    </div>
   </footer>
 
 </div>
-<script>
-(function(){
-  var root=document.documentElement,btn=document.getElementById("theme-toggle");
-  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}
-  function label(){btn.textContent=isDark()?"Light mode":"Dark mode"}
-  btn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label()});
-  try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",label)}catch(e){}
-  label();
-  btn.hidden=false;
-
-  var rot=document.getElementById("hero-rotator");
-  if(rot){
-    var items=rot.querySelectorAll(".rot-item"),idx=0,timer=null,cleanTimer=null,paused=false;
-    var mqMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    function clearExiting(){
-      for(var i=0;i<items.length;i++)items[i].classList.remove("is-exiting");
-    }
-    function step(){
-      var prev=items[idx];
-      idx=(idx+1)%items.length;
-      var next=items[idx];
-      window.clearTimeout(cleanTimer);
-      clearExiting();
-      prev.classList.remove("is-active");
-      prev.classList.add("is-exiting");
-      prev.setAttribute("aria-hidden","true");
-      next.classList.add("is-active");
-      next.removeAttribute("aria-hidden");
-      cleanTimer=window.setTimeout(function(){prev.classList.remove("is-exiting")},500);
-    }
-    function start(){
-      if(timer||paused||mqMotion.matches||items.length<2)return;
-      timer=window.setInterval(step,4200);
-    }
-    function stop(){
-      if(!timer)return;
-      window.clearInterval(timer);
-      timer=null;
-    }
-    rot.addEventListener("mouseenter",function(){paused=true;stop()});
-    rot.addEventListener("mouseleave",function(){paused=false;start()});
-    rot.addEventListener("focusin",function(){paused=true;stop()});
-    rot.addEventListener("focusout",function(){paused=false;start()});
-    document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start()});
-    try{mqMotion.addEventListener("change",function(){if(mqMotion.matches){stop();clearExiting()}else start()})}catch(e){}
-    start();
-  }
-})();
-</script>
 </body>
 </html>
