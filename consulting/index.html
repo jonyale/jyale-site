@@ -4,1153 +4,291 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="I help metal fab shops win more of the jobs they quote and price jobs from real costs. Book a free 15-minute call.">
+  <meta name="description" content="I help metal fab shops turn more quotes into profitable jobs. Call for a free 15-minute consult.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f5fa6%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3EJY%3C/text%3E%3C/svg%3E">
   <title>Jon Yale | Consulting for metal fab shops</title>
   <style>
     :root {
-      --ink: #142630;
-      --body: #344751;
-      --muted: #52646e;
-      --line: #cbd5da;
-      --paper: #ffffff;
-      --steel: #f0f4f6;
-      --accent: #1f5fa6;
-      --accent-hover: #174a82;
-      --gutter: clamp(1.25rem, 5.5vw, 4rem);
-      --section-space: clamp(3.5rem, 7.5vw, 6.5rem);
-      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --ink: #10263e;
+      --text: #334960;
+      --blue: #1f5fa6;
+      --line: #cddcea;
+      --wash: #edf5fc;
+      --space: clamp(3rem, 6vw, 5.5rem);
     }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      scroll-padding-top: 1.5rem;
-    }
-
+    * { box-sizing: border-box }
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--body);
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      line-height: 1.58;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      color: var(--text);
+      font: 1.0625rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
     }
-
-    h1,
-    h2,
-    h3,
-    p,
-    ol,
-    ul,
-    figure {
-      margin: 0;
-    }
-
-    h1,
-    h2,
-    h3,
-    strong {
-      color: var(--ink);
-    }
-
-    h1,
-    h2,
-    h3 {
-      text-wrap: balance;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 10.8vw, 4.75rem);
-      line-height: 1.025;
-      letter-spacing: -0.053em;
-      font-weight: 700;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 4.5vw, 3.25rem);
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-      font-weight: 700;
-    }
-
-    h3 {
-      font-size: 1.25rem;
-      line-height: 1.23;
-      letter-spacing: -0.024em;
-      font-weight: 700;
-    }
-
-    p {
-      text-wrap: pretty;
-    }
-
-    a {
-      color: inherit;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-    }
-
-    a:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 5px;
-    }
-
-    a,
-    summary {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    ::selection {
-      background: #f7d9c9;
-      color: var(--ink);
-    }
-
-    .wrap {
-      width: min(100% - 2 * var(--gutter), 70rem);
-      margin-inline: auto;
-    }
-
-    .masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 4.5rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .name {
-      color: var(--ink);
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1;
-      text-decoration: none;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(1.5rem, 3.5vw, 3rem);
-    }
-
-    .nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.875rem;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .nav a:not(:last-child) {
-      display: none;
-    }
-
-    .nav .contact-link {
-      gap: 0.45rem;
-    }
-
-    .nav a:hover,
-    .text-link:hover,
-    .email:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1fr);
-      column-gap: 1rem;
-      align-items: center;
-      padding-block: clamp(2.375rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5.75rem);
-    }
-
-    .hero-copy {
-      grid-column: 1 / -1;
-    }
-
-    .hero h1 {
-      max-width: 14.5ch;
-    }
-
-    .intro {
-      max-width: 31em;
-      margin-top: 1.375rem;
-      font-size: clamp(1.125rem, 2vw, 1.35rem);
-      line-height: 1.47;
-      letter-spacing: -0.012em;
-    }
-
+    h1, h2, h3, p, ul, figure { margin: 0 }
+    h1, h2, h3, strong { color: var(--ink) }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; text-wrap: balance }
+    h2 { font-size: clamp(2rem, 3.6vw, 2.875rem) }
+    h3 { font-size: 1.375rem; letter-spacing: -.026em; line-height: 1.2 }
+    p { text-wrap: pretty }
+    a { color: var(--blue); text-underline-offset: .18em }
+    a:hover { color: #113f75 }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+    ::selection { background: #c7e3ff; color: var(--ink) }
+    svg, img { display: block }
+    .wrap { width: min(88%, 70rem); margin-inline: auto }
     .button {
       display: inline-flex;
+      justify-content: center;
       align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      width: 100%;
-      min-height: 3.625rem;
-      padding: 1rem 1.25rem;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      color: #fff;
-      font-size: 1.0625rem;
+      padding: 1rem 1.65rem;
+      border-radius: .375rem;
+      background: var(--blue);
+      color: white;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-      text-decoration: none;
-      transition: background-color 150ms ease, border-color 150ms ease;
-    }
-
-    .button svg,
-    .text-link svg {
-      transition: transform 150ms ease;
-    }
-
-    .button:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .button:hover svg,
-    .text-link:hover svg {
-      transform: translateX(3px);
-    }
-
-    .button:active {
-      background: #812a08;
-    }
-
-    .hero .button {
-      margin-top: 1.625rem;
-    }
-
-    .hero-portrait {
-      grid-row: 2;
-      grid-column: 1;
-      margin-top: 1.75rem;
-    }
-
-    .hero-portrait img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    .personal {
-      grid-row: 2;
-      grid-column: 2;
-      margin-top: 1.75rem;
-      color: var(--ink);
-      font-size: 0.96875rem;
-      line-height: 1.45;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      max-width: 26rem;
-    }
-
-    .section {
-      padding-block: var(--section-space);
-    }
-
-    .section-title {
-      margin-bottom: clamp(1.875rem, 4vw, 3.25rem);
-    }
-
-    .services {
-      background: var(--steel);
-      border-block: 1px solid #dee5e9;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .service {
-      display: grid;
-      grid-template-columns: 2.25rem minmax(0, 1fr);
-      column-gap: 1rem;
-      padding-block: 1.5rem;
-      border-top: 1px solid #c4d0d6;
-    }
-
-    .service:last-child {
-      padding-bottom: 0;
-    }
-
-    .service-icon {
-      width: 2.125rem;
-      height: 2.125rem;
-      color: var(--ink);
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.65;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .service h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.1875rem;
-    }
-
-    .service p,
-    .sample p,
-    .steps p {
-      font-size: 1.03125rem;
-      line-height: 1.55;
-    }
-
-    .sample-grid {
-      display: grid;
-      gap: 2.5rem;
-    }
-
-    .sample {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      border-top: 2px solid var(--ink);
-      padding-top: 1.375rem;
-    }
-
-    .sample h3 {
-      margin-bottom: 1rem;
-      font-size: clamp(1.625rem, 3vw, 2.125rem);
-      letter-spacing: -0.035em;
-      line-height: 1.13;
-    }
-
-    .sample-type {
-      display: flex;
-      gap: 0.625rem;
-      align-items: center;
-      margin-bottom: 1.25rem;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1.4;
-      text-transform: uppercase;
-      letter-spacing: 0.075em;
-    }
-
-    .sample-type svg {
-      width: 1.25rem;
-      height: 1.25rem;
-      stroke: currentColor;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.5;
-    }
-
-    .sample p {
-      max-width: 33rem;
-      margin-bottom: 1rem;
-    }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-height: 2.875rem;
-      margin-top: auto;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.03125rem;
-    }
-
-    .start {
-      background: var(--ink);
-      color: #d7e1e6;
-    }
-
-    .start h2,
-    .start strong {
-      color: #fff;
-    }
-
-    .start-layout {
-      display: grid;
-      grid-template-areas:
-        "heading"
-        "steps"
-        "action";
-    }
-
-    .start h2 {
-      grid-area: heading;
-      margin-bottom: 2rem;
-    }
-
-    .steps {
-      grid-area: steps;
-      padding: 0;
-      list-style: none;
-      counter-reset: step;
-    }
-
-    .steps li {
-      display: grid;
-      grid-template-columns: 2rem minmax(0, 1fr);
-      gap: 0.875rem;
-      padding-block: 1.375rem;
-      border-top: 1px solid #42545e;
-      counter-increment: step;
-    }
-
-    .steps li:last-child {
-      border-bottom: 1px solid #42545e;
-    }
-
-    .steps li::before {
-      content: counter(step, decimal-leading-zero);
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      line-height: 1.7;
-      color: #b4c5ce;
-    }
-
-    .steps strong {
-      display: block;
-      margin-bottom: 0.375rem;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
       line-height: 1.3;
-    }
-
-    .start-action {
-      grid-area: action;
-      margin-top: 2rem;
-    }
-
-    .start .button:focus-visible {
-      outline-color: #fff;
-    }
-
-    .split {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .guarantee-copy > p,
-    .about-copy p + p { margin-top: 0.9em; }
-    .about-copy p {
-      font-size: clamp(1.125rem, 2vw, 1.3125rem);
-      line-height: 1.55;
-      letter-spacing: -0.014em;
-    }
-
-    details {
-      margin-top: 1.625rem;
-      border-block: 1px solid var(--line);
-    }
-
-    summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      min-height: 3.875rem;
-      padding-block: 0.875rem;
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      width: 1.75rem;
       text-align: center;
-      font-size: 1.65rem;
-      line-height: 1;
-      font-weight: 400;
+      text-decoration: none;
+      transition: background-color .15s;
     }
+    .button:hover { background: #164d8b; color: white }
+    .button:active { background: #0e3766 }
+    .action { text-align: center; margin-top: 2rem }
 
-    details[open] summary::after {
-      content: "−";
+
+    .opening {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: white;
+      background: #101a24;
     }
-
-    summary:hover {
-      color: var(--accent);
-    }
-
-    .terms {
-      padding: 0.25rem 0 1.75rem;
-      font-size: 1rem;
-      line-height: 1.6;
-    }
-
-    .terms p + p,
-    .terms ul + p {
-      margin-top: 1.25rem;
-    }
-
-    .terms ul {
-      padding-left: 1.25rem;
-      margin-top: 0.5rem;
-    }
-
-    .terms li {
-      padding-left: 0.25rem;
-    }
-
-    .terms li + li {
-      margin-top: 0.5rem;
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr);
-      align-items: center;
-      gap: 1.5rem 1.25rem;
-      border-top: 1px solid var(--line);
-    }
-
-    .about-photo {
-      grid-column: 1;
-      grid-row: 1;
-    }
-
-    .about-photo img {
+    video, .opening::after {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      aspect-ratio: 1;
+      height: 100%;
       object-fit: cover;
-      border-radius: 4px;
+      object-position: 56% center;
+      z-index: -2;
     }
-
-    .about h2 {
-      grid-column: 2;
-      grid-row: 1;
+    .opening::after {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg, #040f1df0, #051220b8 32%, transparent 71%),
+                  linear-gradient(#07121f80, transparent 27%);
     }
-
-    .about-copy {
-      grid-column: 1 / -1;
+    header, .name { display: flex; align-items: center }
+    header { min-height: 6rem; justify-content: space-between }
+    .name { gap: .6rem; font-size: 1.65rem; letter-spacing: -.05em; color: white }
+    header .button { padding: .78rem 1.15rem; font-size: .98rem }
+    .opening a:focus-visible, footer a:focus-visible { outline-color: white }
+    .hero { padding-block: clamp(3rem, 10svh, 8rem) 4rem }
+    h1 {
+      font-size: clamp(3rem, 4.55vw, 3.8rem);
+      max-width: 10.5em;
+      color: white;
+      line-height: 1.055;
+      letter-spacing: -.045em;
     }
-
-    .contact {
-      background: var(--steel);
-      border-top: 1px solid #dee5e9;
+    .hero p { max-width: 22em; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.43; margin: 1.6rem 0 1.9rem }
+    .hero small { display: block; margin-top: .75rem; font-size: 1rem; color: #e4edf6 }
+    .hero .button, footer .button { font-size: 1.125rem }
+    .about, .example { background: var(--wash) }
+    .about, #work, .example, footer { padding-block: var(--space) }
+    .about .wrap, .example .wrap { display: grid; align-items: center; gap: 7%; grid-template-columns: 1fr 1fr }
+    .about .wrap { max-width: 59rem; grid-template-columns: 32% 1fr }
+    .about img { width: 100%; height: auto; border-radius: .5rem; box-shadow: .7rem .7rem #cfdfef }
+    .letter { font-size: clamp(1.0625rem, 1.55vw, 1.2rem); line-height: 1.57 }
+    .letter p + p { margin-top: .85em }
+    .letter p:first-child { font-size: 1.5em; font-weight: 700; letter-spacing: -.035em; color: var(--ink) }
+    .sign { font: italic 1.65rem Georgia, serif; color: var(--blue) }
+    #work h2 { margin-bottom: 2.25rem }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 1.25rem }
+    .card { border: 1px solid var(--line); border-radius: .5rem; padding: clamp(1.25rem, 2.2vw, 2rem) }
+    .service-icon { width: 2.25rem; height: 2.25rem; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    h3 { margin: 1.1rem 0 .65rem }
+    .fact { text-align: center; margin-top: 2rem }
+    .fact small { display: block; font-size: .85rem; margin-top: .2rem }
+    .example h2 { margin: .75rem 0 1.3rem; font-size: clamp(2rem, 3vw, 2.6rem) }
+    .example p + p { margin-top: .8rem }
+    .label { font-weight: bold; color: var(--blue); font-size: .95rem }
+    figure { padding: clamp(1.25rem, 3vw, 2.5rem); background: white; border: 1px solid var(--line); border-radius: .5rem }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem }
+    .row strong { font-size: 1.5em; font-variant-numeric: tabular-nums }
+    .track { margin-top: .4rem; background: var(--wash) }
+    .track::before { content: ""; display: block; height: 1.6rem; background: var(--blue) }
+    .track + .row { margin-top: 1.5rem }
+    .actual::before { width: calc(100% * 5500 / 12000) }
+    figcaption { margin-top: 1.65rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-weight: bold }
+    footer { background: var(--ink); text-align: center }
+    footer h2 { max-width: 43rem; margin: 0 auto 2rem; color: white; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.25 }
+    .email { display: block; width: fit-content; margin: 1.25rem auto 0; color: white; font-size: 1rem }
+    .email:hover { color: #bedbff }
+    @media (max-width: 62rem) {
+      .services { grid-template-columns: repeat(2, 1fr) }
+      .example .wrap { gap: 4% }
+      .opening::after { background: linear-gradient(90deg, #06121eec, #07131fa8 54%, transparent) }
     }
-
-    .contact-action {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.25rem;
+    @media (max-width: 48rem) {
+      .wrap { width: min(100% - 2.5rem, 36rem) }
+      header { min-height: 4.75rem }
+      .name { font-size: 1.3rem; gap: .4rem }
+      .name svg { width: 1.75rem }
+      header .button { font-size: .875rem; padding: .8rem .85rem }
+      video { object-position: 70% center }
+      .opening::after { background: linear-gradient(#06121edb, #06121ec4 51%, #06121e90 65%, #06121e20 84%), linear-gradient(90deg, #06121e70, transparent) }
+      .hero { padding-block: clamp(2rem, 7svh, 4rem) 3rem }
+      h1 { font-size: clamp(2rem, 10.4vw, 3rem); line-height: 1.07 }
+      .hero p { font-size: 1.1875rem; margin: 1.35rem 0 1.6rem }
+      .about .wrap, .example .wrap, .services { grid-template-columns: 1fr; gap: 1.5rem; grid-auto-rows: auto }
+      .about img { width: 8rem; box-shadow: .4rem .4rem #cfdfef }
+      .services { gap: 1rem }
+      .card { padding: 1.4rem }
+      .fact { text-wrap: balance }
     }
-
-    .contact-action p {
-      font-size: 1rem;
-    }
-
-    .email {
-      display: inline-block;
-      padding-block: 0.5rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    @media (min-width: 30rem) {
-      .button {
-        width: fit-content;
-        min-width: 18.25rem;
-        padding-inline: 1.5rem;
-        gap: 1.75rem;
-      }
-
-      .hero {
-        grid-template-columns: 5rem minmax(0, 1fr);
-      }
-
-      .personal {
-        font-size: 1.0625rem;
-      }
-
-      .service {
-        column-gap: 1.375rem;
-      }
-    }
-
-    @media (min-width: 42rem) {
-      .masthead {
-        min-height: 5.25rem;
-      }
-
-      .name {
-        font-size: 1.625rem;
-      }
-
-      .nav a:not(:last-child) {
-        display: inline-flex;
-      }
-
-      .hero h1 {
-        font-size: clamp(3.5rem, 7.3vw, 4.75rem);
-      }
-
-      .service-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2.5rem;
-      }
-
-      .service {
-        display: block;
-        padding-block: 2rem;
-      }
-
-      .service:nth-last-child(-n+2) {
-        padding-bottom: 0;
-      }
-
-      .service-icon {
-        margin-bottom: 1.25rem;
-        width: 2.375rem;
-        height: 2.375rem;
-      }
-
-      .service h3 {
-        font-size: 1.25rem;
-      }
-
-      .sample-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(2.5rem, 6vw, 5rem);
-      }
-
-      .sample {
-        padding-top: 1.75rem;
-      }
-
-      .sample p {
-        margin-bottom: 1.5rem;
-      }
-
-      .about {
-        grid-template-columns: minmax(10rem, 0.7fr) 2fr;
-        gap: 1.25rem 3rem;
-      }
-
-      .about-photo {
-        grid-row: 1 / 3;
-      }
-
-      .about h2 {
-        align-self: end;
-      }
-
-      .about-copy {
-        grid-column: 2;
-        grid-row: 2;
-        align-self: start;
-      }
-    }
-
-    @media (min-width: 54rem) {
-      .hero {
-        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        column-gap: clamp(2.75rem, 6vw, 5.5rem);
-        align-items: start;
-      }
-
-      .hero-copy {
-        grid-row: 1;
-        grid-column: 1;
-        align-self: end;
-      }
-
-      .hero h1 {
-        font-size: clamp(3.25rem, 5.6vw, 4.625rem);
-      }
-
-      .intro {
-        margin-top: 1.625rem;
-      }
-
-      .hero .button {
-        margin-top: 2rem;
-      }
-
-      .hero-portrait {
-        grid-column: 2;
-        grid-row: 1 / 3;
-        align-self: center;
-        justify-self: end;
-        margin: 0;
-        width: 100%;
-        max-width: 26rem;
-      }
-
-      .hero-portrait img {
-        aspect-ratio: 0.91;
-        border-radius: 4px;
-        object-position: 50% 45%;
-      }
-
-      .personal {
-        grid-column: 1;
-        grid-row: 2;
-        max-width: none;
-        margin-top: 1.375rem;
-        color: var(--muted);
-        font-size: 1rem;
-        line-height: 1.5;
-      }
-
-      .service-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: clamp(2rem, 4vw, 3.75rem);
-      }
-
-      .service {
-        padding-block: 2rem 2.5rem;
-      }
-
-      .service:nth-last-child(-n+3) {
-        padding-bottom: 0;
-      }
-
-      .service h3 {
-        font-size: 1.3125rem;
-      }
-
-      .service p,
-      .sample p,
-      .steps p {
-        font-size: 1.0625rem;
-      }
-
-      .split,
-      .start-layout,
-      .about {
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-        column-gap: clamp(3rem, 7vw, 6rem);
-      }
-
-      .start-layout {
-        grid-template-areas:
-          "heading steps"
-          "action steps";
-        grid-template-rows: min-content 1fr;
-        align-items: start;
-      }
-
-      .start h2 {
-        margin: 0;
-      }
-
-      .start-action {
-        margin-top: 2.25rem;
-      }
-
-      .steps li {
-        grid-template-columns: 2.5rem minmax(0, 1fr);
-        padding-block: 1.625rem;
-      }
-
-      .steps li:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-
-      .steps li:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-
-      .steps strong {
-        font-size: 1.3125rem;
-      }
-
-      .about {
-        row-gap: 1.5rem;
-      }
-
-      .about-photo {
-        width: min(100%, 17.5rem);
-      }
-
-      .contact-action {
-        gap: 1rem;
-      }
-    }
-
-    @media (max-width: 22rem) {
-      h1 {
-        font-size: 2.25rem;
-      }
-
-      .button {
-        padding-inline: 0.875rem;
-        gap: 0.625rem;
-        font-size: 1rem;
-      }
-
-      .hero {
-        grid-template-columns: 3.75rem minmax(0, 1fr);
-        column-gap: 0.75rem;
-      }
-
-      .personal {
-        font-size: 0.9375rem;
-      }
-
-      .service {
-        grid-template-columns: 1.875rem minmax(0, 1fr);
-        column-gap: 0.875rem;
-      }
-
-      .service-icon {
-        width: 1.875rem;
-        height: 1.875rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-    }
-
-    @media print {
-      body {
-        color: #000;
-        font-size: 11pt;
-      }
-
-      .wrap {
-        width: 100%;
-      }
-
-      .nav,
-      .button svg,
-      .text-link svg {
-        display: none;
-      }
-
-      .hero,
-      .section {
-        padding-block: 1.5rem;
-      }
-
-      .hero-portrait {
-        max-width: 6rem;
-      }
-
-      .start,
-      .services,
-      .contact {
-        color: #000;
-        background: #fff;
-      }
-
-      .start h2,
-      .start strong,
-      .steps li::before {
-        color: #000;
-      }
-
-      .button {
-        color: #000;
-        background: none;
-        border: 1px solid #000;
-      }
-
-      .service,
-      .sample,
-      .steps li,
-      .about {
-        break-inside: avoid;
-      }
-    }
-    .hero { display: block; }
-    .hero h1 { max-width: 16ch; }
-    .pains { margin: 0.9rem 0 0; padding: 0; list-style: none; max-width: 32rem; }
-    .pains li { position: relative; padding: 0.45rem 0 0.45rem 1.6rem; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 1.0625rem; }
-    .pains li::before { content: ""; position: absolute; left: 0.2rem; top: 1.05em; width: 0.6rem; height: 2px; background: var(--accent); }
-    .small-link { margin-top: 1rem; font-size: 0.9375rem; }
-    .small-link a { color: var(--muted); }
-    .letter { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: clamp(1.5rem, 4vw, 2.5rem); max-width: 38rem; box-shadow: 0 1px 0 var(--line); }
-    .letter p { font-size: clamp(1.0625rem, 1.8vw, 1.1875rem); line-height: 1.6; color: var(--ink); }
-    .letter p + p { margin-top: 0.9em; }
-    .letter .sign { font-style: italic; }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .hero-top { display: flex; align-items: flex-start; gap: 1rem; }
-    .hero-top h1 { flex: 1; }
-    .hero-photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; margin-top: 0.3rem; }
-    @media (min-width: 54rem) { .hero-top { gap: 3rem; align-items: center; } .hero-photo { width: 260px; height: 260px; border-radius: 6px; } }
-    .pains { list-style: disc; padding-left: 1.25rem; }
-    .pains li { font-weight: 400; color: var(--body); padding-left: 0.2rem; border-bottom: 0; padding-block: 0.25rem; }
-    .pains li::before { content: none; }
-    .pains li::marker { color: var(--accent); }
-    .letter { background: #fdf3b5; border: 0; border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 10px 24px rgba(20,38,48,.14), 0 1px 3px rgba(20,38,48,.12); margin: 0.75rem 0.25rem 1rem; }
-    .letter p { font-family: "American Typewriter", "Courier New", Courier, monospace; color: #2a2a22; font-size: clamp(1rem, 1.7vw, 1.125rem); line-height: 1.65; }
-    @media (prefers-reduced-motion: reduce) { .letter { transform: none; } }
-  
-    /* v6 */
-    .hero-top { flex-direction: column; gap: 0.9rem; }
-    .byline { order: -1; display: flex; align-items: center; gap: 0.75rem; }
-    .byline .hero-photo { width: 64px; height: 64px; margin: 0; }
-    .byline p { font-size: 0.9375rem; line-height: 1.35; color: var(--muted); }
-    .byline strong { color: var(--ink); }
-    @media (min-width: 54rem) {
-      .hero-top { flex-direction: row; align-items: center; gap: 3rem; }
-      .byline { order: 0; flex-direction: column; align-items: flex-start; }
-      .byline .hero-photo { width: 260px; height: 260px; border-radius: 6px; }
-    }
-    .about { display: block; }
-    .about h2 { margin-bottom: 1rem; }
-    #guarantee { border-top: 1px solid var(--line); }
-    .small-link a { display: inline-block; padding: 0.6rem 0; }
-  
-    /* v7 */
-    .hero-top { display: block; }
-    .hero-top::after { content: ""; display: block; clear: both; }
-    .hero-photo { float: right; width: 104px; height: 104px; border-radius: 6px; margin: 0.2rem 0 0.5rem 1rem; }
-    .hero h1 { max-width: none; }
-    @media (min-width: 54rem) {
-      .hero-top { display: flex; align-items: center; gap: 3rem; }
-      .hero-top h1 { flex: 1; max-width: 16ch; }
-      .hero-photo { float: none; width: 360px; height: 360px; margin: 0; order: 2; }
-    }
-    .letter-wrap { padding-bottom: 3rem; }
-    .letter { background: #fff; border: 1px solid var(--line); border-radius: 6px; transform: none; box-shadow: 0 2px 10px rgba(20,38,48,.06); padding: 1.5rem 1.5rem; margin: 0; max-width: 40rem; }
-    .letter p { font-family: inherit; color: var(--body); font-size: 1.0625rem; line-height: 1.6; }
-    .letter p + p { margin-top: 0.8em; }
-    .letter .sign { font-style: normal; font-weight: 600; color: var(--ink); }
-    #guarantee { text-align: center; }
-    #guarantee h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; max-width: 32rem; margin: 0 auto; }
-    #guarantee .guarantee-copy { max-width: 32rem; margin: 0.9rem auto 0; }
-    #guarantee .guarantee-copy p { font-size: 1.0625rem; }
-  
-    /* v8 */
-    .stat { margin: 1.25rem 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--ink); max-width: 34rem; }
-    .stat a { font-weight: 400; color: var(--body); font-size: 0.9em; }
-    .who { margin: 0.75rem 0 0; font-size: 1.1875rem; font-weight: 600; color: var(--ink); }
-    .services-cta { text-align: center; padding-bottom: 3rem; }
-    .service { transition: transform .15s ease, box-shadow .15s ease; border-radius: 10px; }
-    @media (hover: hover) { .service:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,23,42,.10); } }
-    .cta-note { margin: 1.5rem 0 0.75rem; font-size: 1.0625rem; color: var(--ink); max-width: 34rem; }
-    .hero .button { margin-top: 0; }
-    @media (min-width: 54rem) {
-      .hero-copy { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; }
-      .hero-top { display: contents; }
-      .hero-copy > *, .hero-top > * { grid-column: 1; }
-      .hero-top .hero-photo { grid-column: 2; grid-row: 1 / 5; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: center 30%; align-self: start; margin-top: 0.5rem; order: 0; }
-      .hero-top h1 { max-width: 15ch; }
-    }
-    .letter-wrap { display: flex; justify-content: center; }
-    .letter { margin: 0 auto; }
-    #guarantee .guarantee-copy:empty { display: none; }
-    .contact .wrap { text-align: center; }
-    .contact-action { align-items: center; }
-    .contact .cta-note { margin: 0 auto 0.25rem; }
-  
-    /* v8 letter: open note with a steel-blue rule (Terra option A) */
-    .letter-wrap { padding-top: 1rem; padding-bottom: 3.5rem; }
-    .letter { background: none; border: 0; border-left: 3px solid var(--accent); border-radius: 0; box-shadow: none; padding: 0.25rem 0 0.25rem 1.4rem; max-width: 40rem; width: 100%; }
-    .letter p { font-size: clamp(1.0625rem, 1.5vw, 1.125rem); line-height: 1.65; color: var(--body); }
-    .letter .sign { margin-top: 1.1em; font-size: 1rem; font-weight: 600; color: var(--ink); }
-  
-    /* v9: alternating bands, letter card, nav CTA */
-    :root { --sky: #eaf2fa; --sky-line: #c4d6e8; }
-    .nav { gap: 1.25rem; }
-    .nav a.nav-email { font-weight: 500; color: var(--body); }
-    .nav a.nav-cta { display: inline-flex; min-height: 2.5rem; padding: 0.55rem 1rem; background: var(--accent); color: #fff; border-radius: 4px; font-weight: 700; }
-    .nav a.nav-cta:hover { background: var(--accent-hover); color: #fff; }
-    .letter-band { background: var(--sky); border-block: 1px solid var(--sky-line); }
-    .letter-wrap { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-    .letter { border: 1px solid var(--sky-line); border-left: 1px solid var(--sky-line); background: #fff; border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.5rem); max-width: 42rem; box-shadow: none; }
-    .services { background: var(--paper); border-block: 0; }
-    .guarantee-band { background: var(--sky); border-block: 1px solid var(--sky-line); }
-    #guarantee { border-top: 1px solid var(--sky-line); }
-    .contact { background: var(--paper); border-top: 0; }
-
-    /* v13: hero spacing, smaller headline, centered button text */
-    h1, .hero-top h1 { font-size: clamp(2.25rem, 8.5vw, 2.875rem); }
-    .button { justify-content: center; }
-    @media (min-width: 54rem) {
-      .hero-copy { grid-template-rows: repeat(5, auto) 1fr; }
-      .hero-top .hero-photo { grid-row: 1 / 7; max-width: 24rem; justify-self: end; }
-      .hero-top h1 { font-size: clamp(2.75rem, 4.4vw, 3.75rem); max-width: 13ch; margin-bottom: 0.5rem; }
-      .hero .button { width: auto; align-self: start; justify-self: start; }
+    @media (max-width: 32rem) {
+      body { font-size: 1rem }
+      .button:not(header .button) { width: 100%; padding-inline: .6rem; font-size: 1.05rem }
+      .hero small { text-align: center; text-shadow: 0 1px 4px #000 }
+      .row { font-size: .91rem }
     }
   </style>
 </head>
-<body id="top">
-  <header class="wrap masthead">
-    <a class="name" href="#top">Jon Yale</a>
-    <nav class="nav" aria-label="Main">
-      <a class="nav-email" href="mailto:jon@jyale.com">jon@jyale.com</a>
-      <a class="nav-cta" href="https://cal.com/jonyale/15min">Book a free call</a>
-    </nav>
-  </header>
-
+<body>
   <main>
-    <section class="wrap hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <div class="hero-top">
-        <img class="hero-photo" src="jon.jpg" width="640" height="640" alt="Jon Yale" fetchpriority="high">
-        <h1 id="headline">Turn more of your quotes into profitable jobs.</h1>
-        </div>
-        <p class="who">I work with metal fabrication shops.</p>
-        <p class="intro">Are any of these costing your shop money?</p>
-        <ul class="pains">
-          <li>Quotes nobody follows up on</li>
-          <li>Jobs that made less than you quoted</li>
-          <li>A website that doesn't bring in work</li>
-          <li>Good work nobody outside the shop sees</li>
-          <li>Not enough good people to take the work</li>
-        </ul>
-        <!-- Replace the placeholder Cal.com URL in all three booking links when scheduling is live. -->
-        <p class="cta-note">Bring one quote that went quiet or one job that made less than you expected. In 15 minutes I'll tell you what I'd check first.</p>
-        <a class="button" href="https://cal.com/jonyale/15min">
-          Book a free 15-minute call
-        </a>
-      </div>
-    </section>
+    <div class="opening">
+      <video poster="hero-poster.jpg" muted autoplay loop playsinline aria-hidden="true" preload="none"></video>
+      <header class="wrap">
+        <strong class="name">
+          <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" fill="#fff">
+            <path d="M1 9 16 1h19L20 9zM1 11h19v4h-7v11h7v4H1v-4h7V15H1z"/>
+            <path d="M22 10 35 3v4l-13 7zm-7 9 13-7v6l-11 6h-2zm7 8 13-7v4l-13 7z" fill="#85b9ef"/>
+            <path d="m20 25 10-5.5h2L22 25z"/>
+          </svg>
+          Jon Yale
+        </strong>
+        <a class="button" href="tel:+12015008735">Free 15-minute call</a>
+      </header>
+      <section class="hero wrap" aria-labelledby="headline">
+        <h1 id="headline">I help metal fab shops turn more quotes into profitable jobs.</h1>
+        <p>Tell me what you'd like to improve at your shop. I'll tell you what I'd look at first.</p>
+        <a class="button" href="tel:+12015008735">Call for a free 15-minute consult</a>
+        <small>By phone. Nothing to prepare.</small>
+      </section>
+    </div>
 
-
-    <section class="letter-band" aria-label="About Jon">
-      <div class="wrap letter-wrap">
-      <div class="letter">
-        <p>Hey there, I'm Jon, and I'm based in Pennsylvania's Lehigh Valley.</p>
-        <p>I spent years in the welding supply industry, sourcing and shipping product, selling it, and even laying a bead or two.</p>
-        <p>Fixing these doesn't take an expensive agency or new software. Often it's using the tools you already have better, or adding one new tool that fits.</p>
-        <p>You work with me directly, from the first call until the job is done.</p>
-        <p class="sign">Jon</p>
-      </div>
-      </div>
-    </section>
-
-    <section class="section services" id="work" aria-labelledby="work-title">
+    <section class="about" aria-label="About Jon">
       <div class="wrap">
-        <h2 class="section-title" id="work-title">Where could your shop make more money?</h2>
-        <div class="service-grid">
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+        <img src="jon.jpg" width="640" height="640" alt="Jon Yale">
+        <div class="letter">
+          <p>Hey there, I'm Jon.</p>
+          <p>I spent years in the welding supply industry, sourcing and shipping product, selling it, and even laying a bead or two.</p>
+          <p>Fixing these doesn't take an expensive agency or new software. Often it's using the tools you already have better, or adding one new tool that fits.</p>
+          <p>You work with me directly, from the first call until the job is done.</p>
+          <p class="sign">Jon</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">What I can help with</h2>
+      <div class="services">
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <path d="M23 34H7V5h19l6 6v8M25 5v7h7M12 16h13M12 21h8M12 26h5"/>
               <circle cx="29" cy="28" r="8"/>
               <path d="M29 23.5V28l3 2"/>
             </svg>
-            <div>
-              <h3>Stop losing quotes to silence.</h3>
-              <p>One list of open quotes with follow-up dates, so your team knows who to call and when.</p>
-            </div>
-          </article>
-
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <h3>Win more of the jobs you quote</h3>
+          <p>I set up one list of open quotes with follow-up dates, so your team knows who to call and when.</p>
+        </article>
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <path d="M5 5v30h31M11 30V18h5v12M21 30V13h5v17M31 30v-8h5v8M10 12l12-6 12 9M28 15h6V9"/>
             </svg>
-            <div>
-              <h3>Price jobs from real costs.</h3>
-              <p>I compare what you quoted with what finished jobs actually cost, so you can see where the margin goes.</p>
-            </div>
-          </article>
-
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <h3>Quote more profitably</h3>
+          <p>I compare your estimates with what finished jobs actually cost, so you know what to change on the next quote.</p>
+        </article>
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <path d="M5 34V15l10 5v-5l10 5V6h6l1 11M5 34h15M10 25h3m4 0h3M10 29h3"/>
               <circle cx="28" cy="26" r="7"/>
               <path d="M33 31l5 5"/>
             </svg>
-            <div>
-              <h3>Find companies worth calling.</h3>
-              <p>A checked list of likely buyers, why each one fits and how to reach them.</p>
-            </div>
-          </article>
-
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <h3>Get more of the work you want</h3>
+          <p>Tell me what you'd like to do more of. I'll find companies that buy that kind of work, who to contact and how to reach them.</p>
+        </article>
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <rect x="4" y="6" width="32" height="26" rx="2"/>
               <path d="M4 13h32M9 9.5h.1m4 0h.1m4 0h.1M9 18h9M9 22h6M22 19l2.5 13 3.5-4 4 6 3-2-4-6 5-1z" fill="none"/>
             </svg>
-            <div>
-              <h3>Get found online.</h3>
-              <p>Your website and Google listing, so a buyer can find you, see your work and know how to ask for a price.</p>
-            </div>
-          </article>
-
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <h3>Make it easier to request a quote</h3>
+          <p>I update your website and Google listing so buyers can find you, see what you do and send you a drawing for a price.</p>
+        </article>
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <rect x="4" y="9" width="32" height="23" rx="2"/>
               <path d="M13 9l2-4h10l2 4M29 14h3"/>
               <circle cx="20" cy="20.5" r="8"/>
               <path d="M18 17l5.5 3.5L18 24z"/>
             </svg>
-            <div>
-              <h3>Show buyers the work you do.</h3>
-              <p>You send quick phone clips, and I turn them into short videos for your website and social media.</p>
-            </div>
-          </article>
-
-          <article class="service">
-            <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <h3>Show buyers what you can build</h3>
+          <p>You send me quick phone clips from the shop. I turn them into short videos for your website and social media.</p>
+        </article>
+        <article class="card">
+          <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <circle cx="14" cy="13" r="5"/><path d="M5 33c0-6 4-10 9-10s9 4 9 10"/><circle cx="29" cy="16" r="4"/><path d="M25 33c0-5 2-8 6-8s5 3 5 8"/>
             </svg>
-            <div>
-              <h3>Never turn down work for lack of people.</h3>
-              <p>Treat hiring like a sales pipeline: a steady list of good candidates, so you're ready when the work comes in.</p>
-            </div>
-          </article>
-        </div>
+          <h3>Stop scrambling to hire when a big job lands.</h3>
+          <p>I help you build a list of welders, fitters and other people you'd want to hire, so you have someone to call when a spot opens up.</p>
+        </article>
       </div>
+      <aside class="fact">
+        The U.S. will need an estimated 320,500 new welding professionals by 2029.
+        <small>American Welding Society</small>
+      </aside>
+      <div class="action"><a class="button" href="tel:+12015008735">Call for a free 15-minute consult</a></div>
     </section>
 
-
-    <div class="wrap services-cta"><a class="button" href="https://cal.com/jonyale/15min">Book a free 15-minute call</a></div>
-
-    <section class="section guarantee-band" id="guarantee" aria-labelledby="guarantee-title">
+    <section class="example" aria-labelledby="job">
       <div class="wrap">
-      <h2 id="guarantee-title">We hit the goal we agree on, or I keep working at no extra cost until we do.</h2>
+        <div>
+          <p class="label">Example with made-up numbers</p>
+          <h2 id="job">Six equipment frames for $48,000</h2>
+          <p>The shop quoted 130 hours of labor. Extra fit-up and weld rework added 65 hours. At $100 an hour, that brought the cost of the job from $36,000 to $42,500.</p>
+          <p>Before you quote the next batch, I'd check which welds had to be redone and why.</p>
+        </div>
+        <figure>
+          <div class="row">Expected gross profit <strong>$12,000</strong></div>
+          <div class="track"></div>
+          <div class="row">Actual gross profit <strong>$5,500</strong></div>
+          <div class="track actual"></div>
+          <figcaption>$6,500 less profit than expected</figcaption>
+        </figure>
       </div>
     </section>
-
   </main>
-
-  <footer class="section contact" id="contact" aria-labelledby="contact-title">
+  <footer>
     <div class="wrap">
-      <h2 id="contact-title" class="sr">Contact</h2>
-      <div class="contact-action">
-        <p class="cta-note">Bring one job or one quote you'd like to talk through. You'll leave knowing where to start.</p>
-        <a class="button" href="https://cal.com/jonyale/15min">
-          Book a free 15-minute call
-        </a>
-        <p>Rather email? <a class="email" href="mailto:jon@jyale.com">jon@jyale.com</a></p>
-      </div>
+      <h2>We hit the goal we agree on, or I keep working at no extra cost until we do.</h2>
+      <a class="button" href="tel:+12015008735">Call for a free 15-minute consult</a>
+      <a class="email" href="mailto:imports.jon@gmail.com">Or email me</a>
     </div>
   </footer>
+  <script>
+    const video = document.querySelector('video');
+    const motion = matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
+    function updateMotion() {
+      if (motion.matches) {
+        video.src = 'hero.mp4';
+      } else {
+        video.removeAttribute('src');
+        video.load();
+      }
+    }
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  </script>
 </body>
 </html>
