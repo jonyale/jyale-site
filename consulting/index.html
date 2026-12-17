@@ -6,6 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="I help metal fab shops turn more quotes into profitable jobs. Call for a free 15-minute consult.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f5fa6%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2215%22 fill=%22white%22 text-anchor=%22middle%22%3EJY%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://jyale.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jyale.com/">
+  <meta property="og:title" content="Jon Yale | Consulting for metal fab shops">
+  <meta property="og:description" content="I help metal fab shops turn more quotes into profitable jobs. Call for a free 15-minute consult.">
+  <meta property="og:image" content="https://jyale.com/consulting/hero-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Jon Yale | Consulting for metal fab shops</title>
   <style>
     :root {
@@ -23,7 +30,7 @@
       font: 1.125rem/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
       -webkit-text-size-adjust: 100%;
     }
-    h1, h2, h3, p, ul, figure { margin: 0 }
+    h1, h2, h3, p { margin: 0 }
     h1, h2, h3, strong { color: var(--ink) }
     h1, h2, h3 { line-height: 1.15; letter-spacing: -.01em; font-weight: 600; text-wrap: balance }
     h2 { font-size: clamp(2rem, 3.6vw, 2.875rem) }
@@ -91,11 +98,11 @@
       letter-spacing: -.015em;
     }
     .hero p { max-width: 22em; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.43; margin: 1.6rem 0 1.9rem }
-    .hero small { display: block; margin-top: .75rem; font-size: 1rem; color: #e4edf6 }
+    .hero small { display: block; margin-top: .75rem; font-size: 1rem; color: #e4edf6; text-shadow: 0 1px 4px #000a }
     .hero .button, footer .button { font-size: 1.125rem }
-    .about, .example { background: var(--wash) }
-    .about, #work, .example, footer { padding-block: var(--space) }
-    .about .wrap, .example .wrap { display: grid; align-items: center; gap: 7%; grid-template-columns: 1fr 1fr }
+    .about { background: var(--wash) }
+    .about, #work, footer { padding-block: var(--space) }
+    .about .wrap { display: grid; align-items: center; gap: 7%; grid-template-columns: 1fr 1fr }
     .about .wrap { max-width: 59rem; grid-template-columns: 32% 1fr }
     .about img { width: 100%; height: auto; border-radius: .5rem }
     .letter { font-size: clamp(1.125rem, 1.6vw, 1.25rem); line-height: 1.7 }
@@ -107,55 +114,43 @@
     .card { border: 1px solid var(--line); border-radius: .5rem; padding: clamp(1.25rem, 2.2vw, 2rem) }
     .service-icon { width: 2.25rem; height: 2.25rem; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
     h3 { margin: 1.1rem 0 .65rem }
-    .fact { text-align: center; margin-top: 2rem }
-    .fact small { display: block; font-size: .85rem; margin-top: .2rem }
-    .example h2 { margin: .75rem 0 1.3rem; font-size: clamp(2rem, 3vw, 2.6rem) }
-    .example p + p { margin-top: .8rem }
-    .label { font-weight: bold; color: var(--blue); font-size: .95rem }
-    figure { padding: clamp(1.25rem, 3vw, 2.5rem); background: white; border: 1px solid var(--line); border-radius: .5rem }
-    .row { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem }
-    .row strong { font-size: 1.5em; font-variant-numeric: tabular-nums }
-    .track { margin-top: .4rem; background: var(--wash) }
-    .track::before { content: ""; display: block; height: 1.6rem; background: var(--blue) }
-    .track + .row { margin-top: 1.5rem }
-    .actual::before { width: calc(100% * 5500 / 12000) }
-    figcaption { margin-top: 1.65rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-weight: bold }
     footer { background: var(--ink); text-align: center }
     footer h2 { max-width: 43rem; margin: 0 auto 2rem; color: white; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.25 }
     .email { display: block; width: fit-content; margin: 1.25rem auto 0; color: white; font-size: 1rem }
     .email:hover { color: #bedbff }
     .contact { display: flex; align-items: center; gap: 1.25rem }
-    .email-top { color: white; font-size: .98rem }
+    .email-top { color: white; font-size: .98rem; padding-block: .5rem; text-shadow: 0 1px 4px #000a }
+    .name, .email-top, header .button { white-space: nowrap }
+    header { gap: .75rem }
     .email-top:hover { color: #bedbff }
     @media (max-width: 62rem) {
       .services { grid-template-columns: repeat(2, 1fr) }
-      .example .wrap { gap: 4% }
       .opening::after { background: linear-gradient(90deg, #06121eec, #07131fa8 54%, transparent) }
     }
     @media (max-width: 48rem) {
       .wrap { width: min(100% - 2.5rem, 36rem) }
       header { min-height: 4.75rem }
       .name { font-size: 1.3rem; gap: .4rem }
-      .name svg { width: 1.75rem }
+      .name svg { width: 1.75rem; height: 1.75rem }
       header .button { font-size: .875rem; padding: .8rem .85rem }
       .contact { gap: .8rem }
       .email-top { font-size: .875rem }
       video { object-position: 70% center }
       .opening::after { background: linear-gradient(#06121edb, #06121ec4 51%, #06121e90 65%, #06121e20 84%), linear-gradient(90deg, #06121e70, transparent) }
-      .hero { padding-block: clamp(2rem, 7svh, 4rem) 3rem }
+      .opening { min-height: auto }
+      .hero { padding-block: clamp(2rem, 7svh, 4rem) 3.5rem }
       h1 { font-size: clamp(2rem, 10.4vw, 3rem); line-height: 1.07 }
       .hero p { font-size: 1.1875rem; margin: 1.35rem 0 1.6rem }
-      .about .wrap, .example .wrap, .services { grid-template-columns: 1fr; gap: 1.5rem; grid-auto-rows: auto }
+      .about .wrap, .services { grid-template-columns: 1fr; gap: 1.5rem; grid-auto-rows: auto }
       .about img { width: 8rem }
       .services { gap: 1rem }
       .card { padding: 1.4rem }
-      .fact { text-wrap: balance }
     }
     @media (max-width: 32rem) {
+      .email-top { display: none }
       body { font-size: 1rem }
       .button:not(header .button) { width: 100%; padding-inline: .6rem; font-size: 1.05rem }
       .hero small { text-align: center; text-shadow: 0 1px 4px #000 }
-      .row { font-size: .91rem }
     }
   </style>
 </head>
@@ -172,7 +167,7 @@
           </svg>
           Jon Yale
         </strong>
-        <nav class="contact"><a class="email-top" href="mailto:imports.jon@gmail.com">Email me</a><a class="button" href="tel:+12015008735">(201) 500-8735</a></nav>
+        <div class="contact"><a class="email-top" href="mailto:imports.jon@gmail.com">Email me</a><a class="button" href="tel:+12015008735">(201) 500-8735</a></div>
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <h1 id="headline">I help metal fab shops turn more quotes into profitable jobs.</h1>
@@ -184,7 +179,7 @@
 
     <section class="about" aria-label="About Jon">
       <div class="wrap">
-        <img src="jon.jpg" width="640" height="640" alt="Jon Yale">
+        <img src="jon.jpg" width="640" height="640" alt="Jon Yale" loading="lazy" decoding="async">
         <div class="letter">
           <p>Hi,</p>
           <p>I spent years in the welding industry, sourcing and shipping hard goods, and even laying down a bead or two.</p>
@@ -244,7 +239,7 @@
           <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
               <circle cx="14" cy="13" r="5"/><path d="M5 33c0-6 4-10 9-10s9 4 9 10"/><circle cx="29" cy="16" r="4"/><path d="M25 33c0-5 2-8 6-8s5 3 5 8"/>
             </svg>
-          <h3>Stop scrambling to hire when a big job lands.</h3>
+          <h3>Stop scrambling to hire when a big job lands</h3>
           <p>I help you build a list of welders, fitters and other people you'd want to hire, so you have someone to call when a spot opens up.</p>
         </article>
       </div>
@@ -263,8 +258,13 @@
     const motion = matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
     function updateMotion() {
       if (motion.matches) {
-        video.src = 'hero.mp4';
-      } else {
+        if (!video.getAttribute('src')) {
+          video.preload = 'auto';
+          video.src = 'hero.mp4';
+          video.play().catch(() => {});
+        }
+      } else if (video.hasAttribute('src')) {
+        video.pause();
         video.removeAttribute('src');
         video.load();
       }
