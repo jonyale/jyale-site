@@ -20,14 +20,14 @@
     body {
       margin: 0;
       color: var(--text);
-      font: 1.0625rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font: 1.125rem/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
       -webkit-text-size-adjust: 100%;
     }
     h1, h2, h3, p, ul, figure { margin: 0 }
     h1, h2, h3, strong { color: var(--ink) }
-    h1, h2, h3 { line-height: 1.1; letter-spacing: -.04em; text-wrap: balance }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -.01em; font-weight: 600; text-wrap: balance }
     h2 { font-size: clamp(2rem, 3.6vw, 2.875rem) }
-    h3 { font-size: 1.375rem; letter-spacing: -.026em; line-height: 1.2 }
+    h3 { font-size: 1.375rem; letter-spacing: 0; line-height: 1.25 }
     p { text-wrap: pretty }
     a { color: var(--blue); text-underline-offset: .18em }
     a:hover { color: #113f75 }
@@ -43,7 +43,7 @@
       border-radius: .375rem;
       background: var(--blue);
       color: white;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.3;
       text-align: center;
       text-decoration: none;
@@ -57,8 +57,8 @@
     .opening {
       position: relative;
       isolation: isolate;
-      min-height: 100vh;
-      min-height: 100svh;
+      min-height: 88vh;
+      min-height: 88svh;
       color: white;
       background: #101a24;
     }
@@ -79,7 +79,7 @@
     }
     header, .name { display: flex; align-items: center }
     header { min-height: 6rem; justify-content: space-between }
-    .name { gap: .6rem; font-size: 1.65rem; letter-spacing: -.05em; color: white }
+    .name { gap: .6rem; font-size: 1.65rem; font-weight: 600; letter-spacing: -.01em; color: white }
     header .button { padding: .78rem 1.15rem; font-size: .98rem }
     .opening a:focus-visible, footer a:focus-visible { outline-color: white }
     .hero { padding-block: clamp(3rem, 10svh, 8rem) 4rem }
@@ -87,8 +87,8 @@
       font-size: clamp(3rem, 4.55vw, 3.8rem);
       max-width: 10.5em;
       color: white;
-      line-height: 1.055;
-      letter-spacing: -.045em;
+      line-height: 1.12;
+      letter-spacing: -.015em;
     }
     .hero p { max-width: 22em; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.43; margin: 1.6rem 0 1.9rem }
     .hero small { display: block; margin-top: .75rem; font-size: 1rem; color: #e4edf6 }
@@ -98,9 +98,9 @@
     .about .wrap, .example .wrap { display: grid; align-items: center; gap: 7%; grid-template-columns: 1fr 1fr }
     .about .wrap { max-width: 59rem; grid-template-columns: 32% 1fr }
     .about img { width: 100%; height: auto; border-radius: .5rem; box-shadow: .7rem .7rem #cfdfef }
-    .letter { font-size: clamp(1.0625rem, 1.55vw, 1.2rem); line-height: 1.57 }
+    .letter { font-size: clamp(1.125rem, 1.6vw, 1.25rem); line-height: 1.7 }
     .letter p + p { margin-top: .85em }
-    .letter p:first-child { font-size: 1.5em; font-weight: 700; letter-spacing: -.035em; color: var(--ink) }
+    .letter p:first-child { font-size: 1.4em; font-weight: 600; color: var(--ink) }
     .sign { font: italic 1.65rem Georgia, serif; color: var(--blue) }
     #work h2 { margin-bottom: 2.25rem }
     .services { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 1.25rem }
@@ -124,6 +124,9 @@
     footer h2 { max-width: 43rem; margin: 0 auto 2rem; color: white; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.25 }
     .email { display: block; width: fit-content; margin: 1.25rem auto 0; color: white; font-size: 1rem }
     .email:hover { color: #bedbff }
+    .contact { display: flex; align-items: center; gap: 1.25rem }
+    .email-top { color: white; font-size: .98rem }
+    .email-top:hover { color: #bedbff }
     @media (max-width: 62rem) {
       .services { grid-template-columns: repeat(2, 1fr) }
       .example .wrap { gap: 4% }
@@ -135,6 +138,8 @@
       .name { font-size: 1.3rem; gap: .4rem }
       .name svg { width: 1.75rem }
       header .button { font-size: .875rem; padding: .8rem .85rem }
+      .contact { gap: .8rem }
+      .email-top { font-size: .875rem }
       video { object-position: 70% center }
       .opening::after { background: linear-gradient(#06121edb, #06121ec4 51%, #06121e90 65%, #06121e20 84%), linear-gradient(90deg, #06121e70, transparent) }
       .hero { padding-block: clamp(2rem, 7svh, 4rem) 3rem }
@@ -167,13 +172,13 @@
           </svg>
           Jon Yale
         </strong>
-        <a class="button" href="tel:+12015008735">(201) 500-8735</a>
+        <nav class="contact"><a class="email-top" href="mailto:imports.jon@gmail.com">Email me</a><a class="button" href="tel:+12015008735">(201) 500-8735</a></nav>
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <h1 id="headline">I help metal fab shops turn more quotes into profitable jobs.</h1>
         <p>Tell me what you'd like to improve at your shop. I'll tell you what I'd look at first.</p>
-        <a class="button" href="tel:+12015008735">Call (201) 500-8735</a>
-        <small>Free 15-minute consult. Nothing to prepare.</small>
+        <a class="button" href="tel:+12015008735">Book a free consult</a>
+        <small>15 minutes by phone. Nothing to prepare.</small>
       </section>
     </div>
 
@@ -181,17 +186,16 @@
       <div class="wrap">
         <img src="jon.jpg" width="640" height="640" alt="Jon Yale">
         <div class="letter">
-          <p>Hey there, I'm Jon.</p>
-          <p>I spent years in the welding supply industry, sourcing and shipping product, selling it, and even laying a bead or two.</p>
-          <p>Fixing these doesn't take an expensive agency or new software. Often it's using the tools you already have better, or adding one new tool that fits.</p>
+          <p>Hi,</p>
+          <p>I spent years in the welding industry, sourcing and shipping hard goods, and even laying down a bead or two.</p>
+          <p>Winning more quotes and making sure they're profitable can be simple. Sometimes it's the tools you already have, and sometimes it's one of the new ones available now.</p>
           <p>You work with me directly, from the first call until the job is done.</p>
           <p class="sign">Jon</p>
         </div>
       </div>
     </section>
 
-    <section class="wrap" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">What I can help with</h2>
+    <section class="wrap" id="work" aria-label="Services">
       <div class="services">
         <article class="card">
           <svg class="service-icon" viewBox="0 0 40 40" aria-hidden="true">
@@ -244,35 +248,13 @@
           <p>I help you build a list of welders, fitters and other people you'd want to hire, so you have someone to call when a spot opens up.</p>
         </article>
       </div>
-      <aside class="fact">
-        The U.S. will need an estimated 320,500 new welding professionals by 2029.
-        <small>American Welding Society</small>
-      </aside>
-      <div class="action"><a class="button" href="tel:+12015008735">Call (201) 500-8735 for a free 15-minute consult</a></div>
-    </section>
-
-    <section class="example" aria-labelledby="job">
-      <div class="wrap">
-        <div>
-          <p class="label">Example with made-up numbers</p>
-          <h2 id="job">Six equipment frames for $48,000</h2>
-          <p>The shop quoted 130 hours of labor. Extra fit-up and weld rework added 65 hours. At $100 an hour, that brought the cost of the job from $36,000 to $42,500.</p>
-          <p>Before you quote the next batch, I'd check which welds had to be redone and why.</p>
-        </div>
-        <figure>
-          <div class="row">Expected gross profit <strong>$12,000</strong></div>
-          <div class="track"></div>
-          <div class="row">Actual gross profit <strong>$5,500</strong></div>
-          <div class="track actual"></div>
-          <figcaption>$6,500 less profit than expected</figcaption>
-        </figure>
-      </div>
+      <div class="action"><a class="button" href="tel:+12015008735">Book a free consult</a></div>
     </section>
   </main>
   <footer>
     <div class="wrap">
       <h2>We hit the goal we agree on, or I keep working at no extra cost until we do.</h2>
-      <a class="button" href="tel:+12015008735">Call (201) 500-8735 for a free 15-minute consult</a>
+      <a class="button" href="tel:+12015008735">Book a free consult</a>
       <a class="email" href="mailto:imports.jon@gmail.com">Or email me</a>
     </div>
   </footer>
